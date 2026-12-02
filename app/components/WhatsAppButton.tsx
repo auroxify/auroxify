@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { sendGAEvent } from "@next/third-parties/google";
 
 /* ── EDIT THESE ── */
 const PHONE = "923193936892"; 
@@ -38,6 +39,7 @@ export default function WhatsAppButton() {
           <a
             href={`https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`}
             target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
+            onClick={() => sendGAEvent("event", "whatsapp_click", { location: "floating_button" })}
             onMouseEnter={() => setTip(true)} onMouseLeave={() => setTip(false)}
             className="relative grid h-14 w-14 place-items-center rounded-full text-white shadow-[0_10px_30px_rgba(37,211,102,.5)] transition-transform hover:scale-110 md:h-16 md:w-16"
             style={{ background: "#25D366" }}
